@@ -327,7 +327,7 @@ def manifest_bytes(ipa_name: str, build: int) -> bytes:
 def feed_bytes(ipa_name: str, build: int, version: str, minimum_os: str,
                size: int, digest: str, manifest: bytes, notes: str,
                profile: dict) -> bytes:
-    devices = sorted(str(d) for d in profile.get("ProvisionedDevices") or [])
+    devices = sorted(str(d).upper() for d in profile.get("ProvisionedDevices") or [])
     value = {
         "schemaVersion": 1,
         "platform": "ios",

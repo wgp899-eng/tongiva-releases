@@ -27,3 +27,24 @@ Secrets used by the workflow:
 The source repo is private (`wgp899-eng/tongiva-ios-source`); the workflow
 runs in this public release repository because that is where the signing
 secrets and the free macOS runner are configured.
+
+## Automatic enrollment of new devices
+
+`ios-device-publish.yml` extends the currently published release when a newly
+registered device is missing from its Ad Hoc profile. Device-only signing
+verifies the current feed and immutable GitHub asset SHA-256, original code
+signature, signing certificate, provisioning profile, application identity,
+entitlements and device set. It preserves that release's application contents
+and entitlements while replacing its device profile and increasing the build.
+It does not compare a newer full build with an older feature-base resource list.
+
+Explicit feature publication (`use_configured_source` or the explicit source
+inputs) continues to require the configured source ZIP and resource hashes.
+Changing that option to recover a device-only failure can select an older
+feature base; leave source inputs empty for device enrollment.
+
+Full builds and automatic signing use the same uppercase, sorted device-set
+fingerprint. Previously published full builds' original-case fingerprints
+remain verifiable against the exact devices in their signed profile.
+
+Regression checks: `python3 -m unittest discover -s tests -v`.
