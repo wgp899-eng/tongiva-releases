@@ -58,7 +58,7 @@ def resign(ipa:Path,new_profile:Path,output:Path,build:int,notes:str)->dict:
         if info.get('CFBundleIdentifier')!=BUNDLE_ID or int(info['CFBundleVersion'])>=build:raise ValueError('Package identity/build mismatch')
         if list(app.rglob('*.appex')) or [p for p in app.rglob('*.app') if p!=app]:raise ValueError('Nested applications require separate provisioning profiles')
         entitlements=plistlib.loads(run(['codesign','-d','--entitlements',':-',app]))
-        if entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or entitlements.get('get-task-allow') is not False:
+        if entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or entitlements.get('get-task-allow',False) is not False:
             raise ValueError('Original application signing identity mismatch')
         if not permits(entitlements,allowed):raise ValueError('Updated profile does not preserve all existing application entitlements')
         old_entitlements=dict(entitlements)

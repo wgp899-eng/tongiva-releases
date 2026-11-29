@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse,base64,datetime as dt,hashlib,json,os,plistlib,re,signal,subprocess,tempfile,time,urllib.error,urllib.parse,urllib.request,zipfile
 from pathlib import Path
-from ios_resign import resign,extract,profile,device_hash,ASSET_ROOT,BUNDLE_ID,TEAM_ID
+from ios_resign import resign,extract,profile,device_hash,permits,run,ASSET_ROOT,BUNDLE_ID,TEAM_ID
 REPO='wgp899-eng/tongiva-releases'
 API='https://api.github.com'
 FEED=ASSET_ROOT+'ios-update.json'
@@ -90,6 +90,45 @@ def verify_source_snapshot(root,ipa,build):
         if path.is_absolute() or '..' in path.parts or hashlib.sha256((destination/path).read_bytes()).hexdigest()!=digest:
             raise ValueError('Source snapshot file mismatch')
     print('Verified client source snapshot: '+asset['name'])
+
+def verify_published_source(root,ipa,base):
+    """Device enrollment extends the current release, not an older feature base.
+
+    The complete IPA remains bound to both the current feed and its immutable
+    GitHub asset. Verify its original signature/profile before changing devices.
+    Explicit feature publications still require verify_source_snapshot instead.
+    """
+    asset=next((a for a in release()['assets'] if a['name']==base['name']),None)
+    if (not asset or asset.get('state')!='uploaded' or asset.get('size')!=base['size'] or
+        asset.get('browser_download_url')!=base['url'] or
+        asset.get('digest')!='sha256:'+base['sha256']):
+        raise ValueError('Current release asset does not match the published package digest')
+    if ipa.stat().st_size!=base['size'] or hashlib.sha256(ipa.read_bytes()).hexdigest()!=base['sha256']:
+        raise ValueError('Current release package digest mismatch')
+    destination=root/'published-source';extract(ipa,destination)
+    apps=list((destination/'Payload').glob('*.app'))
+    if len(apps)!=1:raise ValueError('Current release must contain one application')
+    app=apps[0];info=plistlib.loads((app/'Info.plist').read_bytes())
+    if info.get('CFBundleIdentifier')!=BUNDLE_ID or str(info.get('CFBundleVersion'))!=str(base['build']):
+        raise ValueError('Current release application identity/build mismatch')
+    run(['codesign','--verify','--deep','--strict',app])
+    entitlements=plistlib.loads(run(['codesign','-d','--entitlements',':-',app]))
+    provision=profile(app/'embedded.mobileprovision')
+    devices=provision.get('ProvisionedDevices',[])
+    if (provision.get('TeamIdentifier')!=[TEAM_ID] or provision.get('ProvisionsAllDevices') or
+        not devices or len(devices)!=base.get('deviceCount') or
+        base.get('deviceSetSHA256') not in (device_hash(devices),hashlib.sha256('\n'.join(sorted(str(d) for d in devices)).encode()).hexdigest()) or
+        provision['ExpirationDate'].replace(tzinfo=dt.timezone.utc)<=dt.datetime.now(dt.timezone.utc) or
+        entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or
+        entitlements.get('com.apple.developer.team-identifier')!=TEAM_ID or
+        entitlements.get('get-task-allow',False) is not False or
+        not permits(entitlements,provision.get('Entitlements',{}))):
+        raise ValueError('Current release signing identity, profile or devices mismatch')
+    prefix=root/'published-signer-'
+    run(['codesign','-d','--extract-certificates='+str(prefix),app])
+    if Path(str(prefix)+'0').read_bytes() not in provision.get('DeveloperCertificates',[]):
+        raise ValueError('Current release signer is not authorized by its provisioning profile')
+    print('Verified published source package: '+base['name'],flush=True)
 
 def signing_profile(root,ipa,provision):
     target=root/'current.mobileprovision'
@@ -204,15 +243,23 @@ def main():
                 if received>source['size']:raise ValueError('Source package exceeds advertised size')
                 file.write(chunk);digest.update(chunk)
         if received!=source['size'] or digest.hexdigest()!=source['sha256']:raise ValueError('Source package digest mismatch')
-        verify_source_snapshot(root,ipa,source['build'])
+        if feature:
+            print('Verifying configured feature source snapshot',flush=True)
+            verify_source_snapshot(root,ipa,source['build'])
+        else:
+            print('Verifying current published release for device-only signing',flush=True)
+            verify_published_source(root,ipa,base)
+        print('Requesting a provisioning profile for the registered device set',flush=True)
         provision=bridge('profile '+state['registeredDeviceSetSHA256'])
         profile_path=signing_profile(root,ipa,provision)
         notes=feature['releaseNotes'] if feature else (base.get('releaseNotes') or '保留现有客户端功能，完善设备安装支持。').strip()+'\n更新设备安装支持。'
         reserved=[int(match.group(1)) for asset in release()['assets']
             if (match:=re.fullmatch(r'Tongiva-iOS-v(\d+)\.ipa',asset['name']))]
         next_build=max([base['build'],source['build'],*reserved])+1
+        print('Re-signing and verifying the application',flush=True)
         output=root/'output';new=resign(ipa,profile_path,output,next_build,notes)
         if new['deviceSetSHA256']!=provision['deviceSetSHA256'] or new['deviceCount']!=provision['deviceCount']:raise ValueError('Signed package contains a different device list')
+        print('Publishing the verified package and refreshing distribution',flush=True)
         final=publish(base,new,output)
         print(json.dumps({'publishedBuild':new['build'],'signedDevices':new['deviceCount'],'serverBuild':final['activeBuild'],'remainingNewDevices':final['missingDeviceCount']}))
 
@@ -221,4 +268,5 @@ if __name__=='__main__':
     try:main()
     except Exception as error:
         print('Cloud iOS publication failed: '+type(error).__name__,file=__import__('sys').stderr)
+        if isinstance(error,ValueError):print(str(error)[:500],file=__import__('sys').stderr)
         raise SystemExit(1)
