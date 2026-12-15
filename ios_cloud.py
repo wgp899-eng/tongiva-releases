@@ -224,9 +224,12 @@ def publish(base,new,output):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('command',choices=['check','publish']);args=parser.parse_args()
+    from approved_build import approval,check_base,fetch_candidate
+    review=approval()
     feature=feature_source()
     required,state,base=needed()
-    required=required or feature is not None
+    if review:check_base(review,base)
+    required=required or feature is not None or review is not None
     if args.command=='check':
         output=os.environ.get('GITHUB_OUTPUT')
         if output:
@@ -249,6 +252,9 @@ def main():
         else:
             print('Verifying current published release for device-only signing',flush=True)
             verify_published_source(root,ipa,base)
+        if review:
+            print('Checking approved private device build',flush=True)
+            candidate=fetch_candidate(root,review,REPO,api)
         print('Requesting a provisioning profile for the registered device set',flush=True)
         provision=bridge('profile '+state['registeredDeviceSetSHA256'])
         profile_path=signing_profile(root,ipa,provision)
@@ -257,8 +263,17 @@ def main():
             if (match:=re.fullmatch(r'Tongiva-iOS-v(\d+)\.ipa',asset['name']))]
         next_build=max([base['build'],source['build'],*reserved])+1
         print('Re-signing and verifying the application',flush=True)
-        output=root/'output';new=resign(ipa,profile_path,output,next_build,notes)
+        output=root/'output'
+        if review:
+            from ios_resign import sign_reviewed_build
+            next_build=max(next_build,review['build']+1)
+            new=sign_reviewed_build(candidate,profile_path,output,next_build,review)
+        else:
+            new=resign(ipa,profile_path,output,next_build,notes)
         if new['deviceSetSHA256']!=provision['deviceSetSHA256'] or new['deviceCount']!=provision['deviceCount']:raise ValueError('Signed package contains a different device list')
+        if review and os.environ.get('IOS_ACTIVATE_APPROVED')!='true':
+            print(json.dumps({'validatedBuild':new['build'],'signedDevices':new['deviceCount'],'activated':False}))
+            return
         print('Publishing the verified package and refreshing distribution',flush=True)
         final=publish(base,new,output)
         print(json.dumps({'publishedBuild':new['build'],'signedDevices':new['deviceCount'],'serverBuild':final['activeBuild'],'remainingNewDevices':final['missingDeviceCount']}))

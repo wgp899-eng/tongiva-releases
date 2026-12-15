@@ -3,6 +3,15 @@ run-name: iOS device signing · ${{ github.run_number }}
 on:
   workflow_dispatch:
     inputs:
+      approved_run:
+        description: Private device build run pinned in approved-ios.json (leave blank for enrollment)
+        required: false
+        type: string
+      publish_approved:
+        description: Activate the approved build after signing checks (off = validate only)
+        required: false
+        type: boolean
+        default: false
       use_configured_source:
         description: Publish the verified client source configured in ios-client-source.json
         required: false
@@ -33,6 +42,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -54,6 +64,8 @@ jobs:
         name: Check whether registered devices need a new signature
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          IOS_APPROVED_RUN: ${{ inputs.approved_run || '' }}
+          IOS_ACTIVATE_APPROVED: ${{ inputs.publish_approved && 'true' || 'false' }}
           IOS_SOURCE_IPA: ${{ inputs.source_ipa || '' }}
           IOS_SOURCE_SHA256: ${{ inputs.source_sha256 || '' }}
           IOS_RELEASE_NOTES: ${{ inputs.release_notes || '' }}
@@ -98,6 +110,8 @@ jobs:
       - name: Re-sign, validate, publish and synchronize the distribution server
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          IOS_APPROVED_RUN: ${{ inputs.approved_run || '' }}
+          IOS_ACTIVATE_APPROVED: ${{ inputs.publish_approved && 'true' || 'false' }}
           IOS_SOURCE_IPA: ${{ inputs.source_ipa || '' }}
           IOS_SOURCE_SHA256: ${{ inputs.source_sha256 || '' }}
           IOS_RELEASE_NOTES: ${{ inputs.release_notes || '' }}

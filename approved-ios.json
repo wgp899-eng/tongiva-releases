@@ -1,0 +1,13 @@
+{
+  "attempt": 1,
+  "build": 191,
+  "commit": "801b1dbad72834965ba33b8d422fbce7a48a54e5",
+  "run": 49672302410,
+  "sha256": "0ad226c351b859f209d35b6b5cd7f54ce0ea152a20380e103327f3f05d6c07ec",
+  "size": 92523003,
+  "draft": 484023553,
+  "artifactSHA256": "df188cb0b7772a860dd9bd22c95d2bc5e8bd44b155b7579bf000eb914c6f799d",
+  "base": 187,
+  "baseSHA256": "ffce74e85cc9cb9bb0aab4cd43800396f1ff0d6e11bc78b6148cb328a4cb0a5b",
+  "notes": "Telegram 登录支持扫码和手机号两种方式。改善切回前台及断网后的页面恢复，修正部分译文误显示为道歉的问题，移除全局翻译开关，保留已有设置。"
+}

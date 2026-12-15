@@ -37,6 +37,15 @@ def extract(ipa,destination):
             if not item.is_dir() and mode&0o777:target.chmod(mode&0o777)
 
 def resign(ipa:Path,new_profile:Path,output:Path,build:int,notes:str)->dict:
+    return _sign(ipa,new_profile,output,build,notes,None)
+
+def sign_reviewed_build(ipa,new_profile,output,build,review):
+    from approved_build import approval,validate_package
+    if review is None or review != approval():raise ValueError('Approval has changed')
+    validate_package(ipa,review)
+    return _sign(ipa,new_profile,output,build,review['notes'],review)
+
+def _sign(ipa,new_profile,output,build,notes,review):
     if build<=0 or not notes.strip() or len(notes)>12000:raise ValueError('Invalid build or release notes')
     provision=profile(new_profile)
     if provision.get('TeamIdentifier')!=[TEAM_ID] or provision.get('ProvisionsAllDevices') or not provision.get('ProvisionedDevices'):
@@ -57,9 +66,14 @@ def resign(ipa:Path,new_profile:Path,output:Path,build:int,notes:str)->dict:
         app=apps[0];info_path=app/'Info.plist';info=plistlib.loads(info_path.read_bytes())
         if info.get('CFBundleIdentifier')!=BUNDLE_ID or int(info['CFBundleVersion'])>=build:raise ValueError('Package identity/build mismatch')
         if list(app.rglob('*.appex')) or [p for p in app.rglob('*.app') if p!=app]:raise ValueError('Nested applications require separate provisioning profiles')
-        entitlements=plistlib.loads(run(['codesign','-d','--entitlements',':-',app]))
-        if entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or entitlements.get('get-task-allow',False) is not False:
-            raise ValueError('Original application signing identity mismatch')
+        if review is None:
+            entitlements=plistlib.loads(run(['codesign','-d','--entitlements',':-',app]))
+            if entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or entitlements.get('get-task-allow',False) is not False:
+                raise ValueError('Original application signing identity mismatch')
+        else:
+            from approved_build import initial_entitlements
+            entitlements=initial_entitlements(info,review,TEAM_ID,BUNDLE_ID)
+            run(['xcrun','lipo',app/'LiaoqiaoWeb','-verify_arch','arm64'])
         if not permits(entitlements,allowed):raise ValueError('Updated profile does not preserve all existing application entitlements')
         old_entitlements=dict(entitlements)
         info['CFBundleVersion']=str(build)
