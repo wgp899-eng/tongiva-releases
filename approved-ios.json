@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 191,
-  "commit": "801b1dbad72834965ba33b8d422fbce7a48a54e5",
-  "run": 49672302410,
-  "sha256": "0ad226c351b859f209d35b6b5cd7f54ce0ea152a20380e103327f3f05d6c07ec",
-  "size": 92523003,
-  "draft": 484023553,
-  "artifactSHA256": "df188cb0b7772a860dd9bd22c95d2bc5e8bd44b155b7579bf000eb914c6f799d",
-  "base": 187,
-  "baseSHA256": "ffce74e85cc9cb9bb0aab4cd43800396f1ff0d6e11bc78b6148cb328a4cb0a5b",
-  "notes": "Telegram 登录支持扫码和手机号两种方式。改善切回前台及断网后的页面恢复，修正部分译文误显示为道歉的问题，移除全局翻译开关，保留已有设置。"
+  "build": 195,
+  "commit": "d7d6a5bb2b1b7f0ff63e4c0fa9ed838723e7c433",
+  "run": 49797530882,
+  "sha256": "0ec8486af7a90ea4ddea7c2967276bb7e7e307a3ef69641bc2d935625f625ea1",
+  "size": 94025588,
+  "draft": 484774140,
+  "artifactSHA256": "20b09e58c5e1a35033dd654f04e84c2c077916a6af1c676aa81e701cac6df0f2",
+  "base": 192,
+  "baseSHA256": "068e7779db70b719f4baae9031888f56293262db4c7b3feedb1a5632577ed3f6",
+  "notes": "iPad 客服台已更新。首次使用时输入激活码登录，登录后直接进入首页。已有账号会自动选中，未添加账号时可从「账号管理」开始。顶部移除了收件箱按钮，保留未读提醒。iPhone 界面保持不变。"
 }
