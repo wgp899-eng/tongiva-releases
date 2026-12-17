@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 195,
-  "commit": "d7d6a5bb2b1b7f0ff63e4c0fa9ed838723e7c433",
-  "run": 49797530882,
-  "sha256": "0ec8486af7a90ea4ddea7c2967276bb7e7e307a3ef69641bc2d935625f625ea1",
-  "size": 94025588,
-  "draft": 484774140,
-  "artifactSHA256": "20b09e58c5e1a35033dd654f04e84c2c077916a6af1c676aa81e701cac6df0f2",
-  "base": 192,
-  "baseSHA256": "068e7779db70b719f4baae9031888f56293262db4c7b3feedb1a5632577ed3f6",
-  "notes": "iPad 客服台已更新。首次使用时输入激活码登录，登录后直接进入首页。已有账号会自动选中，未添加账号时可从「账号管理」开始。顶部移除了收件箱按钮，保留未读提醒。iPhone 界面保持不变。"
+  "build": 196,
+  "commit": "08b3cad4b7b1c9414ec38dd1e84c3a5712a6973b",
+  "run": 50143525839,
+  "sha256": "c445cb1f1ea4d7518da66a6cca90b024a47d925e9145ec3cbdc0868b8e62a2d0",
+  "size": 94027949,
+  "draft": 486943167,
+  "artifactSHA256": "bf5f0978e6a27b3b70e909534be78bdc3081f0ecba4f54ab3ac2b8310f5c50b2",
+  "base": 196,
+  "baseSHA256": "c56b1f4ec09898949f7722c12ed52c10b31ffdd79409f02c1c7e4fb60ce832f8",
+  "notes": "iPhone 首次打开、退出坐席或登录过期后，直接显示与网页版一致的激活码登录页。支持带密码的激活码，登录成功后进入手机工作台。已有有效登录可继续使用，连接异常时可以重试。"
 }
