@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 196,
-  "commit": "08b3cad4b7b1c9414ec38dd1e84c3a5712a6973b",
-  "run": 50143525839,
-  "sha256": "c445cb1f1ea4d7518da66a6cca90b024a47d925e9145ec3cbdc0868b8e62a2d0",
-  "size": 94027949,
-  "draft": 486943167,
-  "artifactSHA256": "bf5f0978e6a27b3b70e909534be78bdc3081f0ecba4f54ab3ac2b8310f5c50b2",
-  "base": 196,
-  "baseSHA256": "c56b1f4ec09898949f7722c12ed52c10b31ffdd79409f02c1c7e4fb60ce832f8",
-  "notes": "iPhone 首次打开、退出坐席或登录过期后，直接显示与网页版一致的激活码登录页。支持带密码的激活码，登录成功后进入手机工作台。已有有效登录可继续使用，连接异常时可以重试。"
+  "build": 197,
+  "commit": "b765601270ddf0aef2cad6b37b52d87f2fe89c69",
+  "run": 50166669559,
+  "sha256": "40fc605b1ef130cd49b88fe68efce3048b50c2ea6b11e2c0fdf09a5e4b49f17f",
+  "size": 94034117,
+  "draft": 487082727,
+  "artifactSHA256": "3af4898a2c19194bd44433d38b0a2721ef31dd4453da9bd3b2277798127c4597",
+  "base": 197,
+  "baseSHA256": "c30f0ec86da9f839d812ec49549ace11f958f44a71d3a65554d3931f52595f81",
+  "notes": "同步激活码和账号权限，完善 iPhone 与 iPad 联系人脱敏、进粉统计和代理限制提示。"
 }
