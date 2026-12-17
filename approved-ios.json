@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 197,
-  "commit": "b765601270ddf0aef2cad6b37b52d87f2fe89c69",
-  "run": 50166669559,
-  "sha256": "40fc605b1ef130cd49b88fe68efce3048b50c2ea6b11e2c0fdf09a5e4b49f17f",
-  "size": 94034117,
-  "draft": 487082727,
-  "artifactSHA256": "3af4898a2c19194bd44433d38b0a2721ef31dd4453da9bd3b2277798127c4597",
-  "base": 197,
-  "baseSHA256": "c30f0ec86da9f839d812ec49549ace11f958f44a71d3a65554d3931f52595f81",
-  "notes": "同步激活码和账号权限，完善 iPhone 与 iPad 联系人脱敏、进粉统计和代理限制提示。"
+  "build": 198,
+  "commit": "8f7e3671f13c0d0d59ad1eaf3cb5d9d66a47f66d",
+  "run": 50183636046,
+  "sha256": "08204ba91bc8da4f4efc84a1bfdcd5d1d650124dc3c4d9da0d1a0ab138059a1d",
+  "size": 94038304,
+  "draft": 487173811,
+  "artifactSHA256": "3afac1ff1ff919219c000ef16712258ef4ed005b0261bd2e058020706853dd63",
+  "base": 198,
+  "baseSHA256": "f223dee4f49daa487fe076a2b813e09865678c0c81a93825f20c1a837e17a0ca",
+  "notes": "修复 iPhone 和 iPad 使用 Telegram 时工单账号偶尔显示离线的问题，恢复前台后重新核对在线状态。"
 }
