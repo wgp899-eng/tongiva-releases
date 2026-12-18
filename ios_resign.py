@@ -65,7 +65,11 @@ def _sign(ipa,new_profile,output,build,notes,review):
         if len(apps)!=1:raise ValueError('Expected one application')
         app=apps[0];info_path=app/'Info.plist';info=plistlib.loads(info_path.read_bytes())
         if info.get('CFBundleIdentifier')!=BUNDLE_ID or int(info['CFBundleVersion'])>=build:raise ValueError('Package identity/build mismatch')
-        if list(app.rglob('*.appex')) or [p for p in app.rglob('*.app') if p!=app]:raise ValueError('Nested applications require separate provisioning profiles')
+        from notification_signing import EXTENSION, capabilities, sign_notification
+        extension=app/EXTENSION
+        services=list(app.rglob('*.appex'))
+        if (services and services!=[extension]) or list(app.rglob('*.app')):raise ValueError('Unexpected nested applications')
+        if bool(services)!=('INSendMessageIntent' in info.get('NSUserActivityTypes',[])):raise ValueError('Missing service or activity declaration')
         if review is None:
             entitlements=plistlib.loads(run(['codesign','-d','--entitlements',':-',app]))
             if entitlements.get('application-identifier')!=TEAM_ID+'.'+BUNDLE_ID or entitlements.get('get-task-allow',False) is not False:
@@ -74,6 +78,11 @@ def _sign(ipa,new_profile,output,build,notes,review):
             from approved_build import initial_entitlements
             entitlements=initial_entitlements(info,review,TEAM_ID,BUNDLE_ID)
             run(['xcrun','lipo',app/'LiaoqiaoWeb','-verify_arch','arm64'])
+        if services:
+            expected=capabilities(entitlements,TEAM_ID,BUNDLE_ID)
+            if review is None and entitlements!=expected:raise ValueError('Notification capabilities changed')
+            entitlements=expected
+            sign_notification(extension,info,provision,new_profile.with_name('notifications.mobileprovision'),identity,build,root)
         if not permits(entitlements,allowed):raise ValueError('Updated profile does not preserve all existing application entitlements')
         old_entitlements=dict(entitlements)
         info['CFBundleVersion']=str(build)

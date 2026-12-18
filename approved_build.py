@@ -67,6 +67,10 @@ def validate_package(package, data):
                     or name.endswith(('.mobileprovision', '.p12', '.swift', '.p8', '.appex', '.dylib'))
                     or '/_CodeSignature/' in name or '.framework/' in name):
                 raise ValueError('Unexpected application contents')
+            if '.appex/' in name or '/PlugIns/' in name:
+                from notification_signing import EXTENSION, NAME
+                if name not in {APP + EXTENSION + '/' + item for item in ['Info.plist', NAME, 'PkgInfo']}:
+                    raise ValueError('Unexpected extension file')
             names.add(name)
         for path in ['Info.plist', 'LiaoqiaoWeb', 'BundledWeb/app.js', 'TelegramWeb/index.html']:
             if APP + path not in names:

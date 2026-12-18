@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 198,
-  "commit": "8f7e3671f13c0d0d59ad1eaf3cb5d9d66a47f66d",
-  "run": 50183636046,
-  "sha256": "08204ba91bc8da4f4efc84a1bfdcd5d1d650124dc3c4d9da0d1a0ab138059a1d",
-  "size": 94038304,
-  "draft": 487173811,
-  "artifactSHA256": "3afac1ff1ff919219c000ef16712258ef4ed005b0261bd2e058020706853dd63",
-  "base": 198,
-  "baseSHA256": "f223dee4f49daa487fe076a2b813e09865678c0c81a93825f20c1a837e17a0ca",
-  "notes": "修复 iPhone 和 iPad 使用 Telegram 时工单账号偶尔显示离线的问题，恢复前台后重新核对在线状态。"
+  "build": 200,
+  "commit": "850d488f746815d860d36798a1eacde06a7ac029",
+  "run": 50222103834,
+  "sha256": "f8e041136664d34592b836d1f1e9940d0444a75fbeb98be1b32d466e94e0e071",
+  "size": 94124437,
+  "draft": 487379099,
+  "artifactSHA256": "3e6c93dcedf4f67693e40bdac384a164e5c4ffa2c5fea3964af77728aa3e35ed",
+  "base": 199,
+  "baseSHA256": "46ae9319fbe5c03204506e8ed7b14982905a9605d741b48d9df6c8df43ab298b",
+  "notes": "Telegram 来信通知支持发件人头像、姓名和消息预览。群聊会标明群名。Telegram 来电支持系统接听、拒接和显示来电人姓名，App 内显示头像。更新后请打开一次 Tongiva，进入已登录的 Telegram 账号并允许通知和麦克风。锁屏预览和来电照片由 iOS 设置及通讯录匹配决定。"
 }

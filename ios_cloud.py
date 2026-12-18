@@ -256,7 +256,14 @@ def main():
             print('Checking approved private device build',flush=True)
             candidate=fetch_candidate(root,review,REPO,api)
         print('Requesting a provisioning profile for the registered device set',flush=True)
-        provision=bridge('profile '+state['registeredDeviceSetSHA256'])
+        from notification_signing import EXTENSION
+        with zipfile.ZipFile(candidate if review else ipa) as package:
+            notifications=('Payload/LiaoqiaoWeb.app/'+EXTENSION+'/Info.plist') in package.namelist()
+        provision=bridge(('preview-profile ' if notifications else 'profile ')+state['registeredDeviceSetSHA256'])
+        if notifications:
+            ext=root/'notifications.mobileprovision'
+            ext.write_bytes(base64.b64decode(provision['notificationProfileBase64'],validate=True))
+            ext.chmod(0o600)
         profile_path=signing_profile(root,ipa,provision)
         notes=feature['releaseNotes'] if feature else (base.get('releaseNotes') or '保留现有客户端功能，完善设备安装支持。').strip()+'\n更新设备安装支持。'
         reserved=[int(match.group(1)) for asset in release()['assets']
