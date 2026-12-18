@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 200,
-  "commit": "850d488f746815d860d36798a1eacde06a7ac029",
-  "run": 50222103834,
-  "sha256": "f8e041136664d34592b836d1f1e9940d0444a75fbeb98be1b32d466e94e0e071",
-  "size": 94124437,
-  "draft": 487379099,
-  "artifactSHA256": "3e6c93dcedf4f67693e40bdac384a164e5c4ffa2c5fea3964af77728aa3e35ed",
-  "base": 199,
-  "baseSHA256": "46ae9319fbe5c03204506e8ed7b14982905a9605d741b48d9df6c8df43ab298b",
-  "notes": "Telegram 来信通知支持发件人头像、姓名和消息预览。群聊会标明群名。Telegram 来电支持系统接听、拒接和显示来电人姓名，App 内显示头像。更新后请打开一次 Tongiva，进入已登录的 Telegram 账号并允许通知和麦克风。锁屏预览和来电照片由 iOS 设置及通讯录匹配决定。"
+  "build": 201,
+  "commit": "37a79905fe1281f73f98e05d5459ad6f19d00ea5",
+  "run": 50325404530,
+  "sha256": "e63c332c960e6e44edf4443839ccea977429813c417daa470322c70ee4db4546",
+  "size": 94135094,
+  "draft": 488087011,
+  "artifactSHA256": "dbd910217d10d2bd9ae82f5b084ade073cc9b535803483a95dd44fdcc8a2772a",
+  "base": 201,
+  "baseSHA256": "2cc88550b76b996ce9e5cf0153da9918b77bae6f55b450c190f9cb3d79bba521",
+  "notes": "iPad 退出坐席后保留本机话术，重新登录时可恢复已备份的内容。话术区新增导入和恢复旧话术入口，可预览当前 Telegram 账号留存的旧版话术。优化窄屏导入窗口显示。"
 }
