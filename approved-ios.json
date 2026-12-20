@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 202,
-  "commit": "6662ead40a47cf8f97ad6977ccd50adeb88e0050",
-  "run": 50639984723,
-  "sha256": "1a3a229bc999d2493c730433820325d1a5aec5eb1c8c3fdf34084ff17768c246",
-  "size": 94151226,
-  "draft": 490117303,
-  "artifactSHA256": "3c5295b7ccf09331c91bc214c7fc31f25be4170bbdbcf8df116715e97a703bf4",
-  "base": 202,
-  "baseSHA256": "794d6fce3eec9abd6839b962737665f10298c78b2770d6d79ed3e19057409ab5",
-  "notes": "改进收发翻译，翻译失败保留草稿。开启聊天备份时，支持已绑定 Telegram 私聊的双向留档及删除标记。"
+  "build": 204,
+  "commit": "85654733731103631726f2e7b31954271f5cac1a",
+  "run": 50644130284,
+  "sha256": "b5b99d0751374fec1ba5d192cdf1d6e194c7643bcbe82c15b6071d532b357ade",
+  "size": 94154477,
+  "draft": 490148815,
+  "artifactSHA256": "d0bda4d598fc91a197362d5b80894aa13fdc4460e38ad626ef22ed67c15e7354",
+  "base": 203,
+  "baseSHA256": "3a9e204788e8200f2a11a3b237fb23899a614c9acf6910d3ae3d1ab6111218fb",
+  "notes": "更新后聊天翻译由本机直连 DeepL，无需手填密钥。保留连接预热和翻译失败停发。"
 }
