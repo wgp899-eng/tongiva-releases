@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 201,
-  "commit": "37a79905fe1281f73f98e05d5459ad6f19d00ea5",
-  "run": 50325404530,
-  "sha256": "e63c332c960e6e44edf4443839ccea977429813c417daa470322c70ee4db4546",
-  "size": 94135094,
-  "draft": 488087011,
-  "artifactSHA256": "dbd910217d10d2bd9ae82f5b084ade073cc9b535803483a95dd44fdcc8a2772a",
-  "base": 201,
-  "baseSHA256": "2cc88550b76b996ce9e5cf0153da9918b77bae6f55b450c190f9cb3d79bba521",
-  "notes": "iPad 退出坐席后保留本机话术，重新登录时可恢复已备份的内容。话术区新增导入和恢复旧话术入口，可预览当前 Telegram 账号留存的旧版话术。优化窄屏导入窗口显示。"
+  "build": 202,
+  "commit": "6662ead40a47cf8f97ad6977ccd50adeb88e0050",
+  "run": 50639984723,
+  "sha256": "1a3a229bc999d2493c730433820325d1a5aec5eb1c8c3fdf34084ff17768c246",
+  "size": 94151226,
+  "draft": 490117303,
+  "artifactSHA256": "3c5295b7ccf09331c91bc214c7fc31f25be4170bbdbcf8df116715e97a703bf4",
+  "base": 202,
+  "baseSHA256": "794d6fce3eec9abd6839b962737665f10298c78b2770d6d79ed3e19057409ab5",
+  "notes": "改进收发翻译，翻译失败保留草稿。开启聊天备份时，支持已绑定 Telegram 私聊的双向留档及删除标记。"
 }
