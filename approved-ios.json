@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 207,
-  "commit": "78726c40a291d8584ef94f33bf744262b1926ddc",
-  "run": 51011881577,
-  "sha256": "1ee406f72cf69c7d789b10d1aeb385e3f10c0c69ead756f781c520dc76f26d90",
-  "size": 94869699,
-  "draft": 492486207,
-  "artifactSHA256": "c9b1818df81abfaecf2f989f3be7f265e53802631feb6c419145cc387247aa2d",
-  "base": 207,
-  "baseSHA256": "129ba21d3bfdb1a48dbaa99073570e2b571be0703ad741267ffa3a2fa93819d6",
-  "notes": "修复 iPhone 和 iPad 在 Telegram 发送中文并翻译为外语时，消息下方可能显示回译而非输入原文的问题。优化发送后的自动滚动，译文展开时保持最新消息可见。修复覆盖安装后可能沿用旧版页面脚本的问题。iPad 右侧工具栏的宽度调节箭头移到栏外，按钮恢复居中。"
+  "build": 208,
+  "commit": "4599b61ba6e4996be8a2825514dfc980dab9ccd6",
+  "run": 51146995962,
+  "sha256": "1b2f9cc5b09926fc90e1b9525fed4be0c2f926619e94cbcce789da5714de895a",
+  "size": 94880405,
+  "draft": 493396607,
+  "artifactSHA256": "16dd6dc59378fd5445d6c294ce03cc8a3980f618f73976500f4921a4e2d60b80",
+  "base": 208,
+  "baseSHA256": "b47d3b3fa188d56d8ef0cb3531a86d9f5c941bbf0f0d1dd547f68b740d276a8c",
+  "notes": "本次更新仅调整 iPad 的 Telegram 联系人管理。\n• 可按姓名、用户名、ID 或可见手机号搜索，按私聊、群聊、频道、阅读和归档状态组合筛选，并显示未读角标。\n• 支持全选、反选和 CSV 导出。已勾选时导出所选名单，未勾选时导出筛选结果。\n• 支持粘贴或从 CSV、TXT 导入带国际区号的手机号，每次最多 100 人。确认后会将手机号和姓名提交给 Telegram，添加到当前账号通讯录。"
 }
