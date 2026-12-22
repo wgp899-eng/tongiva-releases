@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 204,
-  "commit": "85654733731103631726f2e7b31954271f5cac1a",
-  "run": 50644130284,
-  "sha256": "b5b99d0751374fec1ba5d192cdf1d6e194c7643bcbe82c15b6071d532b357ade",
-  "size": 94154477,
-  "draft": 490148815,
-  "artifactSHA256": "d0bda4d598fc91a197362d5b80894aa13fdc4460e38ad626ef22ed67c15e7354",
-  "base": 203,
-  "baseSHA256": "3a9e204788e8200f2a11a3b237fb23899a614c9acf6910d3ae3d1ab6111218fb",
-  "notes": "更新后聊天翻译由本机直连 DeepL，无需手填密钥。保留连接预热和翻译失败停发。"
+  "build": 205,
+  "commit": "bf8b069c3dba8e92b9a956308e529f8fee66e43d",
+  "run": 50981071956,
+  "sha256": "4e407d70a5ff44a2765fd712435d69be862b8fc7250aa06abf88fcd7ffc1afbe",
+  "size": 94868148,
+  "draft": 492302832,
+  "artifactSHA256": "1caf34ebcd86d4fa19daa6112185e0bc38e65e396080dac161d58cb6fb7014e2",
+  "base": 205,
+  "baseSHA256": "88245a2dbb60571d18478bf6b6623687429bfab4faf939ce96082a898be7e103",
+  "notes": "iPhone 和 iPad 支持 DeepSeek 直连翻译。开启发送自动翻译后，输入停顿或粘贴时会将中文草稿提前发送给 DeepSeek 翻译。新增本机译文缓存和批量翻译，减少重复翻译。\n激活码和账号可直接拖动排序。优化 Telegram 联系人、登录和会话切换。iPad 右侧工具栏支持拖动调宽，双击分界线恢复默认宽度。"
 }
