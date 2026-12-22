@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 206,
-  "commit": "427e73d722e5d5e5e3b8cea3753568830184000e",
-  "run": 50991163553,
-  "sha256": "111091382fb589af78a0ac83cd988b4b16014b972a856576ac511d5aeb5b8da5",
-  "size": 94866829,
-  "draft": 492359895,
-  "artifactSHA256": "35ca2fadeaab5ac72b9764e2ca7bdc51ba2100a1764b8d64d777b0d1c5f72592",
-  "base": 206,
-  "baseSHA256": "f67b96d03e91c2c9012ce9244cdc9b1c3cc10eb27e79cb644e31a060747ad00a",
-  "notes": "优化 iPhone 和 iPad 客服工作台的发送翻译。修复切换 Telegram 会话、修改草稿后再次发送可能无响应的问题，避免旧译文串入新消息。优化中文输入和多行粘贴，移除文字发送时的进度动画，保留失败提示。开启发送翻译后，停输或粘贴的中文草稿可能在点击发送前由客户端直接提交给 DeepSeek 预译。"
+  "build": 207,
+  "commit": "78726c40a291d8584ef94f33bf744262b1926ddc",
+  "run": 51011881577,
+  "sha256": "1ee406f72cf69c7d789b10d1aeb385e3f10c0c69ead756f781c520dc76f26d90",
+  "size": 94869699,
+  "draft": 492486207,
+  "artifactSHA256": "c9b1818df81abfaecf2f989f3be7f265e53802631feb6c419145cc387247aa2d",
+  "base": 207,
+  "baseSHA256": "129ba21d3bfdb1a48dbaa99073570e2b571be0703ad741267ffa3a2fa93819d6",
+  "notes": "修复 iPhone 和 iPad 在 Telegram 发送中文并翻译为外语时，消息下方可能显示回译而非输入原文的问题。优化发送后的自动滚动，译文展开时保持最新消息可见。修复覆盖安装后可能沿用旧版页面脚本的问题。iPad 右侧工具栏的宽度调节箭头移到栏外，按钮恢复居中。"
 }
