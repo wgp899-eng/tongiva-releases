@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 209,
-  "commit": "bfa573b521c7b0e1609987d8d832b0a2ef99a499",
-  "run": 51205078787,
-  "sha256": "4e5c09a366127607d5217e4eef349245c402b82832a700b83de71e7c95ca4a51",
-  "size": 94883191,
-  "draft": 493774923,
-  "artifactSHA256": "99e3694ebf0173b66cd215fa084e1b8c046df39ddb4e3b32b9503590b2c66b7a",
-  "base": 209,
-  "baseSHA256": "4e82001e3c13cb28c8dd689afd111a1ec5d08e64f9ba24cdc605a0e0a3b3110e",
-  "notes": "改进 Telegram 聊天图片和头像在企业内控后台的同步与回看。按已启用的留档策略同步，优化失败重试。"
+  "build": 210,
+  "commit": "12ef1af915a80d19edcea3e874c823d825b3ac89",
+  "run": 51216224831,
+  "sha256": "e0cdf6edfa9160eba947ed86e2cf643546148efdf485bb8a0c6bb4e1beca0491",
+  "size": 94883578,
+  "draft": 493844426,
+  "artifactSHA256": "6777b155c3f5a01d7d0a519b1d1720acf3f1a2fc6a9d71617242b632d2df0d19",
+  "base": 210,
+  "baseSHA256": "752ecd77f35689426a86e68c3fde396c3af7218392322d29a078289a9148875d",
+  "notes": "优化工单详情的线索昵称显示，在已有授权范围内补齐 Telegram 联系人名称。"
 }
