@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 208,
-  "commit": "4599b61ba6e4996be8a2825514dfc980dab9ccd6",
-  "run": 51146995962,
-  "sha256": "1b2f9cc5b09926fc90e1b9525fed4be0c2f926619e94cbcce789da5714de895a",
-  "size": 94880405,
-  "draft": 493396607,
-  "artifactSHA256": "16dd6dc59378fd5445d6c294ce03cc8a3980f618f73976500f4921a4e2d60b80",
-  "base": 208,
-  "baseSHA256": "b47d3b3fa188d56d8ef0cb3531a86d9f5c941bbf0f0d1dd547f68b740d276a8c",
-  "notes": "本次更新仅调整 iPad 的 Telegram 联系人管理。\n• 可按姓名、用户名、ID 或可见手机号搜索，按私聊、群聊、频道、阅读和归档状态组合筛选，并显示未读角标。\n• 支持全选、反选和 CSV 导出。已勾选时导出所选名单，未勾选时导出筛选结果。\n• 支持粘贴或从 CSV、TXT 导入带国际区号的手机号，每次最多 100 人。确认后会将手机号和姓名提交给 Telegram，添加到当前账号通讯录。"
+  "build": 209,
+  "commit": "bfa573b521c7b0e1609987d8d832b0a2ef99a499",
+  "run": 51205078787,
+  "sha256": "4e5c09a366127607d5217e4eef349245c402b82832a700b83de71e7c95ca4a51",
+  "size": 94883191,
+  "draft": 493774923,
+  "artifactSHA256": "99e3694ebf0173b66cd215fa084e1b8c046df39ddb4e3b32b9503590b2c66b7a",
+  "base": 209,
+  "baseSHA256": "4e82001e3c13cb28c8dd689afd111a1ec5d08e64f9ba24cdc605a0e0a3b3110e",
+  "notes": "改进 Telegram 聊天图片和头像在企业内控后台的同步与回看。按已启用的留档策略同步，优化失败重试。"
 }
