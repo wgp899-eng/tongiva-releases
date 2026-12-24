@@ -1,13 +1,13 @@
 {
   "attempt": 1,
-  "build": 210,
-  "commit": "12ef1af915a80d19edcea3e874c823d825b3ac89",
-  "run": 51216224831,
-  "sha256": "e0cdf6edfa9160eba947ed86e2cf643546148efdf485bb8a0c6bb4e1beca0491",
-  "size": 94883578,
-  "draft": 493844426,
-  "artifactSHA256": "6777b155c3f5a01d7d0a519b1d1720acf3f1a2fc6a9d71617242b632d2df0d19",
-  "base": 210,
-  "baseSHA256": "752ecd77f35689426a86e68c3fde396c3af7218392322d29a078289a9148875d",
-  "notes": "优化工单详情的线索昵称显示，在已有授权范围内补齐 Telegram 联系人名称。"
+  "build": 212,
+  "commit": "8dd3de1a2a667c337c9c04931acb33e3855a2b43",
+  "run": 51485238482,
+  "sha256": "1ef3d370d68ee43afa82b73bacb9350cc9299e2c0d6b88416080dfe8fc6a0c57",
+  "size": 94888434,
+  "draft": 495490103,
+  "artifactSHA256": "965965b09277c58143e08314370823dc91b6d49530499bb20752d6abc2aca8eb",
+  "base": 211,
+  "baseSHA256": "45a282d9a8890971c94f7b063c2d804ec8ec86f2ebdff594fd28aaf81274c3da",
+  "notes": "翻译高级设置新增「去除标点符号」开关。开启后仅清理发送译文的标点，保留收到的译文、原文、网址和金额。"
 }
