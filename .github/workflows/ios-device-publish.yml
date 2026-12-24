@@ -77,7 +77,7 @@ jobs:
   sign-and-publish:
     needs: check
     if: needs.check.outputs.needed == 'true'
-    runs-on: ${{ inputs.approved_run == '51485238482' && 'macos-26-intel' || 'macos-26' }}
+    runs-on: macos-26
     timeout-minutes: 30
     permissions:
       contents: write
